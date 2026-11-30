@@ -24,11 +24,10 @@ echo "AETHER Windows build"
 echo "Project: $PROJECT_DIR"
 echo "Using native Windows Python through PowerShell."
 
-powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File "$WINDOWS_SCRIPT" -ProjectDir "$WINDOWS_PROJECT_DIR"
-STATUS=$?
-if [[ $STATUS -ne 0 ]]; then
+if powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File "$WINDOWS_SCRIPT" -ProjectDir "$WINDOWS_PROJECT_DIR"; then
+  echo "Build finished. Check: $PROJECT_DIR/dist/AETHER.exe"
+else
+  STATUS=$?
   echo "Windows build failed (exit code $STATUS)." >&2
   exit "$STATUS"
 fi
-
-echo "Build finished. Check: $PROJECT_DIR/dist/AETHER.exe"

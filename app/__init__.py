@@ -1,0 +1,1 @@
+"""AETHER desktop assistant package."""
